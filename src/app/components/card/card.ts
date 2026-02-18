@@ -66,29 +66,45 @@ export class Card implements OnChanges {
   }
 
   private applyModeValidators() {
-    const firstName = this.form.controls.firstName;
-    const lastName = this.form.controls.lastName;
-    const confirmPassword = this.form.controls.confirmPassword;
+  const firstName = this.form.controls.firstName;
+  const lastName = this.form.controls.lastName;
+  const username = this.form.controls.username;
+  const password = this.form.controls.password;
+  const confirmPassword = this.form.controls.confirmPassword;
 
-    if (this.mode === 'register') {
-      firstName.setValidators([Validators.required]);
-      lastName.setValidators([Validators.required]);
-      confirmPassword.setValidators([Validators.required]);
-    } else {
-      firstName.clearValidators();
-      lastName.clearValidators();
-      confirmPassword.clearValidators();
+  if (this.mode === 'register') {
+    firstName.setValidators([Validators.required]);
+    lastName.setValidators([Validators.required]);
 
-      firstName.setValue('');
-      lastName.setValue('');
-      confirmPassword.setValue('');
-    }
+    username.setValidators([Validators.required, Validators.email]);
+    password.setValidators([
+      Validators.required,
+      Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/)
+    ]);
 
-    firstName.updateValueAndValidity();
-    lastName.updateValueAndValidity();
-    confirmPassword.updateValueAndValidity();
-    this.form.updateValueAndValidity();
+    confirmPassword.setValidators([Validators.required]);
+  } else {
+    firstName.clearValidators();
+    lastName.clearValidators();
+
+    username.setValidators([Validators.required]);   // login
+    password.setValidators([Validators.required]);   // login
+
+    confirmPassword.clearValidators();
+
+    firstName.setValue('');
+    lastName.setValue('');
+    confirmPassword.setValue('');
   }
+
+  firstName.updateValueAndValidity({ emitEvent: false });
+  lastName.updateValueAndValidity({ emitEvent: false });
+  username.updateValueAndValidity({ emitEvent: false });
+  password.updateValueAndValidity({ emitEvent: false });
+  confirmPassword.updateValueAndValidity({ emitEvent: false });
+  this.form.updateValueAndValidity({ emitEvent: false });
+}
+
 
   hasError(controlName: keyof Card['form']['controls'], error: string) {
     const c = this.form.controls[controlName];
