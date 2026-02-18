@@ -10,20 +10,28 @@ export class JwtService {
 
   getPayload<T>() {
     const authTokens = this.getToken();
-    if (!authTokens) {
+    if (!authTokens) return null;
+
+    try {
+      return jwtDecode<T>(authTokens.token);
+    } catch {
+      this.removeToken();
       return null;
     }
-    return jwtDecode<T>(authTokens.token);
   }
 
   areTokensValid() {
-    const authTokens = this.getToken();
-    if (!authTokens) {
-      return false;
-    }
-    const decoded = jwtDecode(authTokens.refreshToken);
+  const authTokens = this.getToken();
+  if (!authTokens) return false;
+
+  try {
+    const decoded: any = jwtDecode(authTokens.refreshToken);
     return !decoded.exp || decoded.exp * 1000 > Date.now();
+  } catch {
+    this.removeToken();
+    return false;
   }
+}
 
   getToken(): {token: string, refreshToken: string} | null {
     const token =  localStorage.getItem(this.tokenStorageKey);

@@ -1,5 +1,6 @@
 <p-card [header]="title()">
   <form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-fluid auth-form">
+
     @if (mode === 'register') {
       <div class="field grid">
         <label for="firstName" class="col-12 md:col-4 mb-2 md:mb-0 p-error">
@@ -29,6 +30,7 @@
       <div class="col-12 md:col-8">
         <input id="username" type="text" pInputText formControlName="username" class="w-full" />
         @if (hasError('username', 'required')) { <small class="p-error error">* Username obbligatorio</small> }
+        @if (hasError('username', 'email')) { <small class="p-error error">* Email non valida</small> }
       </div>
     </div>
 
@@ -46,7 +48,9 @@
         ></p-password>
 
         @if (hasError('password', 'required')) { <small class="p-error error">* Password obbligatoria</small> }
-        @if (hasError('password', 'minlength')) { <small class="p-error error">* Min 6 caratteri</small> }
+        @if (hasError('password', 'pattern')) {
+          <small class="p-error error">* Min 8, 1 maiuscola, 1 minuscola, 1 numero, 1 simbolo</small>
+        }
       </div>
     </div>
 
@@ -65,13 +69,15 @@
           ></p-password>
 
           @if (hasError('confirmPassword', 'required')) { <small class="p-error error">* Conferma obbligatoria</small> }
-          @if (form.touched && form.hasError('passwordMismatch')) { <small class="p-error error">* Le password non coincidono</small> }
+          @if (form.controls.confirmPassword.touched && form.hasError('passwordMismatch')) {
+            <small class="p-error error">* Le password non coincidono</small>
+          }
         </div>
       </div>
     }
   </form>
 
-  <ng-template pTemplate="footer">
+     <ng-template pTemplate="footer">
     <div class="footer-actions">
       <p-button
         [label]="secondaryLabel()"
@@ -84,6 +90,7 @@
       <p-button
         [label]="primaryLabel()"
         type="button"
+        [disabled]="form.invalid"
         (onClick)="onSubmit()"
       ></p-button>
     </div>

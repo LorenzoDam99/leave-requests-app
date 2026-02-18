@@ -1,18 +1,25 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { map, take } from 'rxjs';
 import { AuthService } from '../services/auth.service';
-import { tap } from 'rxjs';
+import { JwtService } from '../services/jwt.service';
 
-export const authGuard: CanActivateFn = (route, state) => {
-  const authSrv = inject(AuthService);
+export const authGuard: CanActivateFn = (_route, state) => {
+  const jwt = inject(JwtService);
   const router = inject(Router);
 
-  return authSrv.isAuthenticated$
-    .pipe(
-      tap(isAuthenticated => {
-        if (!isAuthenticated) {
-          router.navigate([`/login`], {queryParams: {requestedUrl: state.url}});
-        }
-      })
-    );
+  return jwt.areTokensValid()
+    ? true
+    : router.createUrlTree(['/login'], { queryParams: { requestedUrl: state.url } });
 };
+
+
+export const guestGuard: CanActivateFn = () => {
+  const jwt = inject(JwtService);
+  const router = inject(Router);
+
+  return jwt.areTokensValid()
+    ? router.createUrlTree(['/not-found'])
+    : true;
+};
+

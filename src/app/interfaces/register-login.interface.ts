@@ -8,6 +8,7 @@ export interface RegisterPayload {
   lastName: string;
   username: string;
   password: string;
+  picture: string;
 }
 
 export type AuthSubmitEvent =

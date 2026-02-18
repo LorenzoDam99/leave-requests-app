@@ -17,6 +17,10 @@ function passwordMatchValidator(group: AbstractControl): ValidationErrors | null
   return password === confirm ? null : { passwordMismatch: true };
 }
 
+function defaultAvatarUrl(seed: string) {
+  return `https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(seed)}`;
+}
+
 
 @Component({
   selector: 'app-card',
@@ -33,18 +37,18 @@ export class Card implements OnChanges {
   @Output() modeChange = new EventEmitter<Mode>();
 
   private fb = new FormBuilder();
-
+  
   form = this.fb.group(
     {
       firstName: this.fb.control<string>('', { nonNullable: true }),
       lastName: this.fb.control<string>('', { nonNullable: true }),
       username: this.fb.control<string>('', {
         nonNullable: true,
-        validators: [Validators.required],
+        validators: [Validators.required, Validators.email],
       }),
       password: this.fb.control<string>('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.minLength(6)],
+        validators: [Validators.required, Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/)],
       }),
       confirmPassword: this.fb.control<string>('', { nonNullable: true }),
     },
@@ -106,9 +110,10 @@ export class Card implements OnChanges {
       kind: 'register',
       payload: {
         firstName: v.firstName,
-        lastName: v.lastName,
-        username: v.username,
-        password: v.password,
+      lastName: v.lastName,
+      username: v.username,
+      password: v.password,
+      picture: defaultAvatarUrl(v.username), 
       },  
     });
   }
