@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'; 
 import { Card } from "../../components/card/card";
 import { Router } from '@angular/router';
-import { AuthSubmitEvent, LoginPayload } from '../../interfaces/register-login.interface';
+import { AuthSubmitEvent } from '../../interfaces/register-login.interface';
 import { AuthService } from '../../services/auth.service';
 
 @Component({

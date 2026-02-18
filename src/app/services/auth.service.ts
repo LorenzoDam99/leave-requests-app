@@ -22,8 +22,7 @@ export class AuthService {
     distinctUntilChanged()
   );
   constructor() {
-    this._currentUser$.next(null); // IMPORTANT: sblocca i guard subito
-    // poi fai la tua init (token valid? fetchUser? ecc.)
+    this._currentUser$.next(null);
   }
   private _sessionReady$ = new BehaviorSubject<boolean>(false);
   sessionReady$ = this._sessionReady$.asObservable();

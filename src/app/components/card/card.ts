@@ -5,7 +5,7 @@ import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule  } from 'primeng/button';
-import { AuthSubmitEvent, LoginPayload, RegisterPayload } from '../../interfaces/register-login.interface';
+import { AuthSubmitEvent, RegisterPayload } from '../../interfaces/register-login.interface';
 
 
 export type Mode = 'login' | 'register';
