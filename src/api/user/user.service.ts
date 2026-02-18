@@ -13,25 +13,29 @@ export class UserExistError extends Error {
 }
 export class UserService{ 
 
-     async add(user: User, credentials: {username:string, password: string}): Promise<User> { 
-        const existingIdentity = await UserIdentityModel.findOne({'credentials.username': credentials.username}) 
-        if (existingIdentity){
-            throw new Error('User already exists');
-        }
-        const newUser = await UserModel.create(user);
-    
-        const hashedPassword = await bcrypt.hash(credentials.password, 10); 
-    
-        await UserIdentityModel.create({
-            provider: ' local',
-            user: newUser,
-            credentials: {
-                username: credentials.username,
-                hashedPassword   
-            }
+        async add(user: User, credentials: { username: string; password: string }): Promise<User> {
+        const existingIdentity = await UserIdentityModel.findOne({ "credentials.username": credentials.username });
+        if (existingIdentity) throw new UserExistError();
+
+        const newUser = await UserModel.create({
+            ...user,
+            username: credentials.username,
         });
-        return newUser;
-    }
+
+        const hashedPassword = await bcrypt.hash(credentials.password, 10);
+
+        await UserIdentityModel.create({
+            provider: "local",
+            user: newUser._id,  
+            credentials: {
+            username: credentials.username,
+            hashedPassword,
+            },
+        });
+
+  return newUser;
+}
+
 }
 
 export default new UserService(); 

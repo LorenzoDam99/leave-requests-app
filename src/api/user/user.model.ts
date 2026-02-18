@@ -1,11 +1,12 @@
-import { Schema, model } from 'mongoose'; //per validate
+import { Schema, model } from 'mongoose'; 
 import { User } from './user.entity';
 
 const userSchema = new Schema<User>({
+    username: { type: String, required: true, unique: true }, 
     firstName: String,
     lastName: String,
-    picture: String
-})
+    picture: String,
+});
 
 userSchema.set('toJSON', {
     virtuals: true,
