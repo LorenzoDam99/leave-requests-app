@@ -1,0 +1,91 @@
+<p-card [header]="title()">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-fluid auth-form">
+    @if (mode === 'register') {
+      <div class="field grid">
+        <label for="firstName" class="col-12 md:col-4 mb-2 md:mb-0 p-error">
+          Nome <span class="p-error"></span>
+        </label>
+        <div class="col-12 md:col-8">
+          <input id="firstName" type="text" pInputText formControlName="firstName" class="w-full" />
+          @if (hasError('firstName', 'required')) { <small class="p-error error">* Nome obbligatorio</small> }
+        </div>
+      </div>
+
+      <div class="field grid">
+        <label for="lastName" class="col-12 md:col-4 mb-2 md:mb-0 p-error">
+          Cognome <span class="p-error"></span>
+        </label>
+        <div class="col-12 md:col-8">
+          <input id="lastName" type="text" pInputText formControlName="lastName" class="w-full" />
+          @if (hasError('lastName', 'required')) { <small class="p-error error">* Cognome obbligatorio</small> }
+        </div>
+      </div>
+    }
+
+    <div class="field grid">
+      <label for="username" class="col-12 md:col-4 mb-2 md:mb--0 p-error">
+        Username <span class="p-error"></span>
+      </label>
+      <div class="col-12 md:col-8">
+        <input id="username" type="text" pInputText formControlName="username" class="w-full" />
+        @if (hasError('username', 'required')) { <small class="p-error error">* Username obbligatorio</small> }
+      </div>
+    </div>
+
+    <div class="field grid">
+      <label for="password" class="col-12 md:col-4 mb-2 md:mb-0 p-error">
+        Password <span class="p-error"></span>
+      </label>
+      <div class="col-12 md:col-8">
+        <p-password
+          inputId="password"
+          formControlName="password"
+          [feedback]="mode === 'register'"
+          [toggleMask]="true"
+          styleClass="w-full"
+        ></p-password>
+
+        @if (hasError('password', 'required')) { <small class="p-error error">* Password obbligatoria</small> }
+        @if (hasError('password', 'minlength')) { <small class="p-error error">* Min 6 caratteri</small> }
+      </div>
+    </div>
+
+    @if (mode === 'register') {
+      <div class="field grid">
+        <label for="confirmPassword" class="col-12 md:col-4 mb-2 md:mb-0 p-error">
+          Conferma password <span class="p-error"></span>
+        </label>
+        <div class="col-12 md:col-8">
+          <p-password
+            inputId="confirmPassword"
+            formControlName="confirmPassword"
+            [feedback]="false"
+            [toggleMask]="true"
+            styleClass="w-full"
+          ></p-password>
+
+          @if (hasError('confirmPassword', 'required')) { <small class="p-error error">* Conferma obbligatoria</small> }
+          @if (form.touched && form.hasError('passwordMismatch')) { <small class="p-error error">* Le password non coincidono</small> }
+        </div>
+      </div>
+    }
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="footer-actions">
+      <p-button
+        [label]="secondaryLabel()"
+        severity="secondary"
+        [text]="true"
+        type="button"
+        (onClick)="onSecondaryClick()"
+      ></p-button>
+
+      <p-button
+        [label]="primaryLabel()"
+        type="button"
+        (onClick)="onSubmit()"
+      ></p-button>
+    </div>
+  </ng-template>
+</p-card>

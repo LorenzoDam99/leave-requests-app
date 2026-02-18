@@ -1,0 +1,116 @@
+import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, Output, computed, OnChanges, SimpleChanges } from '@angular/core';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { CardModule } from 'primeng/card';
+import { InputTextModule } from 'primeng/inputtext';
+import { PasswordModule } from 'primeng/password';
+import { Button } from 'primeng/button';
+import { LoginPayload, RegisterPayload } from '../../interfaces/register-login.interface';
+
+
+export type Mode = 'login' | 'register';
+
+function passwordMatchValidator(group: AbstractControl): ValidationErrors | null {
+  const password = group.get('password')?.value;
+  const confirm = group.get('confirmPassword')?.value;
+  if (!password || !confirm) return null;
+  return password === confirm ? null : { passwordMismatch: true };
+}
+
+
+@Component({
+  selector: 'app-card',
+  imports: [CardModule, InputTextModule, PasswordModule, ReactiveFormsModule, CommonModule, Button],
+  templateUrl: './card.html',
+  styleUrl: './card.css',
+})
+
+export class Card implements OnChanges {
+  @Input({ required: true }) mode: Mode = 'login';
+
+  @Output() submitAuth = new EventEmitter<LoginPayload | RegisterPayload>();
+
+  @Output() modeChange = new EventEmitter<Mode>();
+
+  private fb = new FormBuilder();
+
+  form = this.fb.group(
+    {
+      firstName: this.fb.control<string>('', { nonNullable: true }),
+      lastName: this.fb.control<string>('', { nonNullable: true }),
+      username: this.fb.control<string>('', {
+        nonNullable: true,
+        validators: [Validators.required],
+      }),
+      password: this.fb.control<string>('', {
+        nonNullable: true,
+        validators: [Validators.required, Validators.minLength(6)],
+      }),
+      confirmPassword: this.fb.control<string>('', { nonNullable: true }),
+    },
+    { validators: [passwordMatchValidator] }
+  );
+
+  title = computed(() => (this.mode === 'register' ? 'Register' : 'Login'));
+
+  primaryLabel = computed(() => (this.mode === 'register' ? 'Registrati' : 'Accedi'));
+  secondaryLabel = computed(() => (this.mode === 'register' ? 'Vai a login' : 'Registrati'));
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['mode']) return;
+    this.applyModeValidators();
+  }
+
+  private applyModeValidators() {
+    const firstName = this.form.controls.firstName;
+    const lastName = this.form.controls.lastName;
+    const confirmPassword = this.form.controls.confirmPassword;
+
+    if (this.mode === 'register') {
+      firstName.setValidators([Validators.required]);
+      lastName.setValidators([Validators.required]);
+      confirmPassword.setValidators([Validators.required]);
+    } else {
+      firstName.clearValidators();
+      lastName.clearValidators();
+      confirmPassword.clearValidators();
+
+      firstName.setValue('');
+      lastName.setValue('');
+      confirmPassword.setValue('');
+    }
+
+    firstName.updateValueAndValidity();
+    lastName.updateValueAndValidity();
+    confirmPassword.updateValueAndValidity();
+    this.form.updateValueAndValidity();
+  }
+
+  hasError(controlName: keyof Card['form']['controls'], error: string) {
+    const c = this.form.controls[controlName];
+    return c.touched && c.hasError(error);
+  }
+
+  onSubmit() {
+    this.form.markAllAsTouched();
+    if (this.form.invalid) return;
+
+    const v = this.form.getRawValue();
+
+    if (this.mode === 'login') {
+      this.submitAuth.emit({ username: v.username, password: v.password });
+      return;
+    }
+
+    this.submitAuth.emit({
+      firstName: v.firstName,
+      lastName: v.lastName,
+      username: v.username,
+      password: v.password,
+    });
+  }
+
+  onSecondaryClick() {
+    this.modeChange.emit(this.mode === 'register' ? 'login' : 'register');
+  }
+}
