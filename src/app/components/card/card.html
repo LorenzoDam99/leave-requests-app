@@ -94,5 +94,8 @@
         (onClick)="onSubmit()"
       ></p-button>
     </div>
+     @if (errorMessage()) { 
+            <p-message severity="error">{{ errorMessage() }}</p-message> 
+          }
   </ng-template>
 </p-card>

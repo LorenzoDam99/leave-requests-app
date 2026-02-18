@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Card } from "../../components/card/card";
 import { Router } from '@angular/router';
 import { AuthSubmitEvent } from '../../interfaces/register-login.interface';
@@ -12,7 +12,7 @@ import { switchMap } from 'rxjs';
 })
 export class Register {
  constructor(private router: Router, private authService: AuthService) {}
-
+  authError = signal<string>('')
   onRegister(event: AuthSubmitEvent) {
     if (event.kind !== 'register') return;
 
@@ -26,7 +26,7 @@ export class Register {
           this.router.navigate(['/dashboard']);
         },
         error: err => {
-          console.error('Register/Login error:', err);
+          this.authError.set('Errore nella registrazione')
         },
       });
   }

@@ -1,11 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, computed, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Output, computed, OnChanges, SimpleChanges, input } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule  } from 'primeng/button';
-import { AuthSubmitEvent, RegisterPayload } from '../../interfaces/register-login.interface';
+import { AuthSubmitEvent } from '../../interfaces/register-login.interface';
+import { MessageModule } from 'primeng/message';
+
 
 
 export type Mode = 'login' | 'register';
@@ -24,13 +26,16 @@ function defaultAvatarUrl(seed: string) {
 
 @Component({
   selector: 'app-card',
-  imports: [CardModule, InputTextModule, PasswordModule, ReactiveFormsModule, CommonModule, ButtonModule ],
+  imports: [CardModule, InputTextModule, PasswordModule, ReactiveFormsModule, CommonModule, ButtonModule, MessageModule ],
   templateUrl: './card.html',
   styleUrl: './card.css',
 })
 
 export class Card implements OnChanges {
   @Input({ required: true }) mode: Mode = 'login';
+
+    errorMessage = input<string>();
+  
 
   @Output() submitAuth = new EventEmitter<AuthSubmitEvent>();
 
