@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component } from '@angular/core'; 
 import { Card } from "../../components/card/card";
-
+import { Router } from '@angular/router';
+import { AuthSubmitEvent, LoginPayload } from '../../interfaces/register-login.interface';
 @Component({
   selector: 'app-login',
   imports: [Card],
@@ -8,8 +9,16 @@ import { Card } from "../../components/card/card";
   styleUrl: './login.css',
 })
 export class Login {
-OnLogin($event: any) {
-throw new Error('Method not implemented.');
-}
+ constructor(private router: Router) {}
+
+  onLogin(payload: AuthSubmitEvent) {
+    if (payload.kind === 'login') {
+      // chiama API login...
+    }
+  }
+
+  onModeChange(mode: 'login' | 'register') {
+    if (mode === 'register') this.router.navigate(['/register']);
+  }
 
 }

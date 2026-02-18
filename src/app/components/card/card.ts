@@ -4,8 +4,8 @@ import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Va
 import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
-import { Button } from 'primeng/button';
-import { LoginPayload, RegisterPayload } from '../../interfaces/register-login.interface';
+import { ButtonModule  } from 'primeng/button';
+import { AuthSubmitEvent, LoginPayload, RegisterPayload } from '../../interfaces/register-login.interface';
 
 
 export type Mode = 'login' | 'register';
@@ -20,7 +20,7 @@ function passwordMatchValidator(group: AbstractControl): ValidationErrors | null
 
 @Component({
   selector: 'app-card',
-  imports: [CardModule, InputTextModule, PasswordModule, ReactiveFormsModule, CommonModule, Button],
+  imports: [CardModule, InputTextModule, PasswordModule, ReactiveFormsModule, CommonModule, ButtonModule ],
   templateUrl: './card.html',
   styleUrl: './card.css',
 })
@@ -28,7 +28,7 @@ function passwordMatchValidator(group: AbstractControl): ValidationErrors | null
 export class Card implements OnChanges {
   @Input({ required: true }) mode: Mode = 'login';
 
-  @Output() submitAuth = new EventEmitter<LoginPayload | RegisterPayload>();
+  @Output() submitAuth = new EventEmitter<AuthSubmitEvent>();
 
   @Output() modeChange = new EventEmitter<Mode>();
 
@@ -98,15 +98,18 @@ export class Card implements OnChanges {
     const v = this.form.getRawValue();
 
     if (this.mode === 'login') {
-      this.submitAuth.emit({ username: v.username, password: v.password });
+      this.submitAuth.emit({ kind: 'login', payload: { username: v.username, password: v.password } });
       return;
     }
 
     this.submitAuth.emit({
-      firstName: v.firstName,
-      lastName: v.lastName,
-      username: v.username,
-      password: v.password,
+      kind: 'register',
+      payload: {
+        firstName: v.firstName,
+        lastName: v.lastName,
+        username: v.username,
+        password: v.password,
+      },  
     });
   }
 

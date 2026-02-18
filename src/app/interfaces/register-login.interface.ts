@@ -9,3 +9,8 @@ export interface RegisterPayload {
   username: string;
   password: string;
 }
+
+export type AuthSubmitEvent =
+  | { kind: 'login'; payload: LoginPayload }
+  | { kind: 'register'; payload: RegisterPayload };
+
