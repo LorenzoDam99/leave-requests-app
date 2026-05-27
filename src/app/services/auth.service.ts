@@ -12,8 +12,6 @@ export class AuthService {
   private http = inject(HttpClient);
   private jwtSrv = inject(JwtService);
 
-
-
   private _currentUser$ = new ReplaySubject<User | null>(1);
   currentUser$ = this._currentUser$.asObservable();
 
@@ -49,11 +47,11 @@ export class AuthService {
 
 
   register(payload: { firstName: string; lastName: string; picture: string; username: string; password: string }) {
-    return this.http.post<User>('/api/register', payload);
+    return this.http.post<User>('/api/utenti/register', payload);
   }
 
   login(username: string, password: string) {
-    return this.http.post<LoginResponse>('/api/login', { username, password }).pipe(
+    return this.http.post<LoginResponse>('/api/utenti/login', { username, password }).pipe(
       tap(res => this.jwtSrv.setToken(res.token, res.refreshToken)),
       tap(res => this._currentUser$.next(res.user)),
       map(res => res.user)
@@ -67,7 +65,7 @@ export class AuthService {
     }
 
     return this.http.post<RefreshResponse>(
-      '/api/refresh',
+      '/api/utenti/refresh',
       { refreshToken: tokens.refreshToken }
     ).pipe(
       tap(res => this.jwtSrv.setToken(res.token, res.refreshToken))

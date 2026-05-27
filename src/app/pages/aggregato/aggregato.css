@@ -1,0 +1,320 @@
+.aggregato-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-color, #1e293b);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.4rem;
+}
+
+.page-title i {
+  color: var(--primary-color, #2563eb);
+}
+
+.page-subtitle {
+  color: var(--text-color-secondary, #64748b);
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* ── Filtri ─────────────────────────────────── */
+.filters-card {
+  background: var(--surface-card, #fff);
+  border: 1px solid var(--surface-border, #e2e8f0);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.filters-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 180px;
+  flex: 1;
+}
+
+.filter-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-color-secondary, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-bottom: 0.05rem;
+}
+
+.active-filters {
+  margin-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 0.82rem;
+  color: var(--text-color-secondary, #64748b);
+}
+
+.filter-chip {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 0.18rem 0.65rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ── Tabella card ────────────────────────────── */
+.table-card {
+  background: var(--surface-card, #fff);
+  border: 1px solid var(--surface-border, #e2e8f0);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Caption */
+.table-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.table-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-color, #1e293b);
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.65rem;
+  color: var(--text-color-secondary, #64748b);
+  font-size: 0.85rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.search-input {
+  padding: 0.45rem 0.85rem 0.45rem 2rem;
+  border: 1px solid var(--surface-border, #e2e8f0);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  width: 260px;
+}
+
+/* Header colonne */
+.col-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+}
+
+.col-header.approved { color: #15803d; }
+.col-header.pending  { color: #854d0e; }
+.col-header.rejected { color: #b91c1c; }
+
+.text-center { text-align: center; }
+
+/* Row espansa */
+.row-expanded {
+  background: #f0f7ff !important;
+}
+
+/* Celle email */
+.email-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-color-secondary, #64748b);
+  font-size: 0.88rem;
+}
+
+/* Icona expand */
+.expand-icon {
+  color: var(--text-color-secondary, #64748b);
+  font-size: 0.85rem;
+  transition: transform 0.2s;
+}
+
+/* Riga padre cliccabile */
+.parent-row:hover td {
+  background: #f1f5f9 !important;
+}
+
+/* Badge conteggio richieste + giorni */
+.count-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  min-width: 3.5rem;
+}
+
+.count-badge small {
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.count-badge.approved { background: #dcfce7; color: #15803d; }
+.count-badge.pending  { background: #fef9c3; color: #854d0e; }
+.count-badge.rejected { background: #fee2e2; color: #b91c1c; }
+
+/* ── Expansion ──────────────────────────────── */
+.expansion-cell {
+  padding: 0 !important;
+  border-top: 2px solid #dbeafe !important;
+}
+
+.expansion-content {
+  padding: 1rem 1.5rem 1.25rem 3.5rem;
+  background: #f8faff;
+}
+
+.no-requests {
+  color: var(--text-color-secondary, #64748b);
+  font-style: italic;
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+  margin: 0;
+}
+
+/* Tabella interna */
+:host ::ng-deep .inner-table .p-datatable-thead th {
+  background: #eff6ff !important;
+  color: #1e40af;
+  font-size: 0.8rem;
+  padding: 0.55rem 0.85rem !important;
+}
+
+:host ::ng-deep .inner-table .p-datatable-tbody td {
+  padding: 0.55rem 0.85rem !important;
+  font-size: 0.88rem;
+  border-color: #e0eaff !important;
+}
+
+/* Badge giorni riga interna */
+.giorni-badge {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 0.18rem 0.6rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  min-width: 2rem;
+  text-align: center;
+}
+
+/* Stato nella riga interna */
+.stato-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.stato-inner.approvato { background: #dcfce7; color: #15803d; }
+.stato-inner.rifiutato { background: #fee2e2; color: #b91c1c; }
+.stato-inner.attesa    { background: #fef9c3; color: #854d0e; }
+
+/* Motivazione */
+.motivazione-cell {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-color-secondary, #64748b);
+}
+
+/* Footer summary */
+.table-summary {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.summary-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.summary-item.approved { color: #15803d; }
+.summary-item.pending  { color: #854d0e; }
+.summary-item.rejected { color: #b91c1c; }
+
+.summary-item strong {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Empty */
+.empty-message {
+  text-align: center;
+  padding: 3rem 1rem !important;
+  color: var(--text-color-secondary, #64748b);
+}
+
+.empty-message i {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .aggregato-container { padding: 1rem; }
+  .filters-row { flex-direction: column; }
+  .filter-field { min-width: 100%; }
+  .table-summary { flex-direction: column; gap: 0.5rem; }
+  .search-input { width: 100%; }
+  .expansion-content { padding: 0.75rem 1rem; }
+}

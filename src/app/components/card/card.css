@@ -5,19 +5,54 @@
 .auth-form .error {
   display: block;
   margin-top: .35rem;
+  color: var(--p-red-500, #f44336);
 }
 
 .auth-form label {
   display: inline-block;
 }
-.footer-actions{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap: .75rem; 
-}
-.auth-form .error {
+
+/* Fix p-password larghezza */
+:host ::ng-deep .p-password {
+  width: 100%;
   display: block;
-  margin-top: .35rem;
-  color: var(--p-red-500, #f44336);
+}
+
+:host ::ng-deep .p-password input {
+  width: 100% !important;
+}
+
+/* Footer bottoni */
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+}
+
+/* Background card */
+:host ::ng-deep .p-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f0f7f4 100%);
+  border: 1px solid #d1e8df;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.07),
+    0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+:host ::ng-deep .p-card-header {
+  background: transparent;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e3a34;
+  padding-bottom: 0;
+}
+
+:host ::ng-deep .p-card-body {
+  padding-top: 1rem;
+}
+
+:host ::ng-deep .p-card-footer {
+  border-top: 1px solid #e2f0eb;
+  padding-top: 1rem;
 }

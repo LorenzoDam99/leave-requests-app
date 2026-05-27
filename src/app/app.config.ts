@@ -7,6 +7,8 @@ import Aura from '@primeuix/themes/aura';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './utils/auth.interceptor';
 import { refreshInterceptor } from './utils/logout.interceptor';
+import { DialogService } from 'primeng/dynamicdialog';
+import { MessageService } from 'primeng/api';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,6 +20,8 @@ export const appConfig: ApplicationConfig = {
             }
         }),
     provideHttpClient(withInterceptors([authInterceptor, refreshInterceptor])
-    )
+    ),
+    DialogService, 
+    MessageService
   ]
 };

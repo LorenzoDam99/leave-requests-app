@@ -1,0 +1,59 @@
+<div class="dialog-body">
+  @if (isEdit()) {
+    <form class="form" [formGroup]="form" (ngSubmit)="confirmEdit()">
+
+      <div class="field">
+        <label class="label" for="dataInizio">Data inizio</label>
+        <p-datepicker
+          inputId="dataInizio"
+          formControlName="dataInizio"
+          [showIcon]="true"
+          dateFormat="dd/mm/yy"
+          appendTo="body"
+          [minDate]="today"
+          (onSelect)="onDataInizioChange()">
+        </p-datepicker>
+        @if (form.controls.dataInizio.touched && form.controls.dataInizio.invalid) {
+          <small class="error">Campo obbligatorio</small>
+        }
+      </div>
+
+      <div class="field">
+        <label class="label" for="dataFine">Data fine</label>
+        <p-datepicker
+          inputId="dataFine"
+          formControlName="dataFine"
+          [showIcon]="true"
+          dateFormat="dd/mm/yy"
+          appendTo="body"
+          [minDate]="minDataFine">
+        </p-datepicker>
+        @if (form.controls.dataFine.touched && form.controls.dataFine.invalid) {
+          <small class="error">Campo obbligatorio</small>
+        }
+        @if (form.hasError('dateRange') && form.controls.dataFine.touched) {
+          <small class="error">La data fine non può essere prima della data inizio</small>
+        }
+      </div>
+
+      <div class="actions">
+        <p-button type="button" label="Annulla" severity="secondary" [text]="true" (onClick)="cancel()"></p-button>
+        <p-button type="submit" label="Modifica" severity="primary"></p-button>
+      </div>
+
+    </form>
+  }
+
+  @if (isDelete()) {
+    <div class="confirm">
+      <p class="confirm-text">
+        Vuoi davvero cancellare questo permesso
+        ({{ permit.dataInizio | date:'dd/MM/yyyy' }} → {{ permit.dataFine | date:'dd/MM/yyyy' }})?
+      </p>
+      <div class="actions">
+        <p-button type="button" label="Annulla" severity="secondary" [text]="true" (onClick)="cancel()"></p-button>
+        <p-button type="button" label="Cancella" severity="danger" (onClick)="confirmDelete()"></p-button>
+      </div>
+    </div>
+  }
+</div>

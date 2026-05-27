@@ -1,0 +1,228 @@
+<div class="aggregato-container">
+
+  <div class="page-header">
+    <h1 class="page-title">
+      <i class="pi pi-chart-bar"></i>
+      Report Aggregato Permessi
+    </h1>
+    <p class="page-subtitle">Richieste per ciascun dipendente — clicca sulla riga per vedere il dettaglio</p>
+  </div>
+
+  <!-- Filtri -->
+  <div class="filters-card">
+    <div class="filters-row">
+      <div class="filter-field">
+        <label>Mese</label>
+        <p-select
+          [(ngModel)]="meseSelezionato"
+          [options]="mesi"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Tutti i mesi"
+          styleClass="w-full">
+        </p-select>
+      </div>
+
+      <div class="filter-field">
+        <label>Anno</label>
+        <p-select
+          [(ngModel)]="annoSelezionato"
+          [options]="anni"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Tutti gli anni"
+          styleClass="w-full">
+        </p-select>
+      </div>
+
+      <div class="filter-actions">
+        <p-button icon="pi pi-search" label="Filtra" (onClick)="load()"></p-button>
+        <p-button icon="pi pi-refresh" label="Reset" severity="secondary" (onClick)="reset()"></p-button>
+      </div>
+    </div>
+
+    @if (meseSelezionato != null || annoSelezionato != null) {
+      <div class="active-filters">
+        <span class="filter-label">Filtri attivi:</span>
+        @if (meseSelezionato != null) { <span class="filter-chip">{{ getMeseLabel() }}</span> }
+        @if (annoSelezionato != null) { <span class="filter-chip">{{ annoSelezionato }}</span> }
+      </div>
+    }
+  </div>
+
+  <!-- Tabella -->
+  <div class="table-card">
+    <p-table
+      [value]="data()"
+      [loading]="loading()"
+      dataKey="utenteId"
+      [expandedRowKeys]="expandedRows"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [globalFilterFields]="['nome', 'cognome', 'email']"
+      sortMode="multiple"
+      styleClass="p-datatable-striped"
+      #dt>
+
+      <ng-template pTemplate="caption">
+        <div class="table-caption">
+          <span class="table-title">
+            <i class="pi pi-users"></i>
+            {{ data().length }} dipendenti trovati
+          </span>
+          <span class="search-wrapper">
+            <i class="pi pi-search search-icon"></i>
+            <input
+              pInputText
+              type="text"
+              (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+              placeholder="Cerca per nome, cognome, email..."
+              class="search-input" />
+          </span>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 3.5rem"></th>
+          <th pSortableColumn="cognome">Cognome <p-sortIcon field="cognome" /></th>
+          <th pSortableColumn="nome">Nome <p-sortIcon field="nome" /></th>
+          <th>Email</th>
+          <th class="text-center">
+            <span class="col-header approved"><i class="pi pi-check-circle"></i> Approvate</span>
+          </th>
+          <th class="text-center">
+            <span class="col-header pending"><i class="pi pi-clock"></i> In Attesa</span>
+          </th>
+          <th class="text-center">
+            <span class="col-header rejected"><i class="pi pi-times-circle"></i> Rifiutate</span>
+          </th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-item let-expanded="expanded">
+        <tr (click)="toggleExpansion(item)" class="parent-row" [class.row-expanded]="expandedRows[item.utenteId]">
+          <td>
+            <i class="pi expand-icon"
+               [class.pi-chevron-down]="expandedRows[item.utenteId]"
+               [class.pi-chevron-right]="!expandedRows[item.utenteId]"></i>
+          </td>
+          <td><strong>{{ item.cognome }}</strong></td>
+          <td>{{ item.nome }}</td>
+          <td>
+            <span class="email-cell">
+              <i class="pi pi-envelope"></i> {{ item.email }}
+            </span>
+          </td>
+          <td class="text-center">
+            <span class="count-badge approved">
+              {{ countByStato(item.richieste, 'approvato') }}
+            </span>
+          </td>
+          <td class="text-center">
+            <span class="count-badge pending">
+              {{ countByStato(item.richieste, 'In attesa') }}
+            </span>
+          </td>
+          <td class="text-center">
+            <span class="count-badge rejected">
+              {{ countByStato(item.richieste, 'rifiutato') }}
+            </span>
+          </td>
+        </tr>
+      </ng-template>
+
+      <!-- Riga espansa: dettaglio richieste -->
+      <ng-template pTemplate="expandedrow" let-item>
+        <tr>
+          <td colspan="7" class="expansion-cell">
+            <div class="expansion-content">
+
+              @if (item.richieste.length === 0) {
+                <p class="no-requests">Nessuna richiesta nel periodo selezionato</p>
+              } @else {
+                <p-table
+                  [value]="item.richieste"
+                  styleClass="p-datatable-sm inner-table"
+                  sortField="dataInizio"
+                  [sortOrder]="-1">
+
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th pSortableColumn="dataInizio">Data Inizio <p-sortIcon field="dataInizio" /></th>
+                      <th pSortableColumn="dataFine">Data Fine <p-sortIcon field="dataFine" /></th>
+                      <th class="text-center" pSortableColumn="giorni">Giorni <p-sortIcon field="giorni" /></th>
+                      <th>Stato</th>
+                      <th pSortableColumn="categoria">Categoria <p-sortIcon field="categoria" /></th>
+                      <th>Motivazione</th>
+                      <th>Valutata il</th>
+                    </tr>
+                  </ng-template>
+
+                  <ng-template pTemplate="body" let-r>
+                    <tr>
+                      <td>{{ r.dataInizio | date:'dd/MM/yyyy' }}</td>
+                      <td>{{ r.dataFine | date:'dd/MM/yyyy' }}</td>
+                      <td class="text-center">
+                        <span class="giorni-badge">{{ r.giorni }}</span>
+                      </td>
+                      <td>
+                        <span
+                          class="stato-inner"
+                          [class.approvato]="normalizeStato(r.stato) === 'approvato'"
+                          [class.rifiutato]="normalizeStato(r.stato) === 'rifiutato'"
+                          [class.attesa]="normalizeStato(r.stato) === 'In attesa'">
+                          @switch (normalizeStato(r.stato)) {
+                            @case ('approvato') { <i class="pi pi-check-circle"></i> Approvato }
+                            @case ('rifiutato') { <i class="pi pi-times-circle"></i> Rifiutato }
+                            @case ('In attesa') { <i class="pi pi-clock"></i> In attesa }
+                          }
+                        </span>
+                      </td>
+                      <td>{{ r.categoria }}</td>
+                      <td class="motivazione-cell">{{ r.motivazione || '—' }}</td>
+                      <td>{{ r.dataValutazione ? (r.dataValutazione | date:'dd/MM/yyyy') : '—' }}</td>
+                    </tr>
+                  </ng-template>
+
+                </p-table>
+              }
+
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="summary">
+        @if (data().length > 0) {
+          <div class="table-summary">
+            <span class="summary-item approved">
+              <i class="pi pi-check-circle"></i>
+              Totale gg approvati: <strong>{{ totaleApprovati() }}</strong>
+            </span>
+            <span class="summary-item pending">
+              <i class="pi pi-clock"></i>
+              In attesa: <strong>{{ totaleInAttesa() }}</strong> gg
+            </span>
+            <span class="summary-item rejected">
+              <i class="pi pi-times-circle"></i>
+              Rifiutati: <strong>{{ totaleRifiutati() }}</strong> gg
+            </span>
+          </div>
+        }
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="empty-message">
+            <i class="pi pi-inbox"></i>
+            <span>Nessun dato trovato per i filtri selezionati</span>
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+  </div>
+
+</div>

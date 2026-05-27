@@ -1,1 +1,44 @@
-<p>dashboard works!</p>
+<div class="dashboard-container">
+  <p-toast position="top-right" [life]="3000"></p-toast>
+
+  <main class="main-content">
+    <div class="page">
+
+      <div class="page-header">
+        @if (role() === 'Dipendente') {
+          <div class="header-row">
+            <div>
+              <h2 class="section-title">Le mie richieste</h2>
+              <p class="section-subtitle">Visualizza e gestisci le tue richieste di permesso</p>
+            </div>
+            <p-button
+              icon="pi pi-plus"
+              label="Nuova Richiesta"
+              severity="success"
+              (onClick)="openAddPermitDialog()">
+            </p-button>
+          </div>
+        }
+
+        @if (role() === 'Responsabile') {
+          <div class="header-row">
+            <div>
+              <h2 class="section-title">Gestione Richieste</h2>
+              <p class="section-subtitle">Visualizza, approva o rifiuta le richieste dei dipendenti</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <app-carddashboard
+        [permits]="permits()"
+        [role]="role()"
+        (onPermitUpdated)="onPermitUpdated($event)"
+        (onPermitDeleted)="onPermitDeleted($event)"
+        (onPermitApproved)="onPermitApproved($event)"
+        (onPermitRejected)="onPermitRejected($event)">
+      </app-carddashboard>
+
+    </div>
+  </main>
+</div>

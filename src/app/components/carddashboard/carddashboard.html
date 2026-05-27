@@ -1,0 +1,142 @@
+<div class="card">
+  <p-toast position="top-right" [life]="3000"></p-toast>
+
+  @if (permits().length === 0) {
+    <div class="empty-state">
+      <i class="pi pi-inbox empty-icon"></i>
+      <span class="empty-title">Nessuna richiesta presente</span>
+      <span class="empty-subtitle">Non ci sono permessi da visualizzare al momento</span>
+    </div>
+  } @else {
+    <p-accordion [value]="['0']">
+      @for (p of permits(); track p.id) {
+        <p-accordion-panel [value]="p.id">
+
+          <p-accordion-header>
+            <div class="header-row">
+              <div class="header-info">
+                <div class="date-range">
+                  <i class="pi pi-calendar"></i>
+                  {{ p.dataInizio | date:'dd/MM/yyyy' }} → {{ p.dataFine | date:'dd/MM/yyyy' }}
+                </div>
+
+                @if (role() === 'Responsabile' && isUserObj(p.userId)) {
+                  <small class="requester">
+                    <i class="pi pi-user"></i> {{ p.userId.fullName }}
+                  </small>
+                }
+
+                <small class="request-date">
+                  Inviata il {{ p.dataRichiesta | date:'dd/MM/yyyy' }}
+                </small>
+              </div>
+
+              <span
+                class="stato-badge"
+                [class.attesa]="normalizeStato(p.stato) === 'In attesa'"
+                [class.approvato]="normalizeStato(p.stato) === 'approvato'"
+                [class.rifiutato]="normalizeStato(p.stato) === 'rifiutato'">
+                @switch (normalizeStato(p.stato)) {
+                  @case ('In attesa')  { <i class="pi pi-clock"></i> In attesa }
+                  @case ('approvato')  { <i class="pi pi-check-circle"></i> Approvato }
+                  @case ('rifiutato')  { <i class="pi pi-times-circle"></i> Rifiutato }
+                }
+              </span>
+            </div>
+          </p-accordion-header>
+
+          <p-accordion-content>
+            <div class="detail-grid">
+              @if (p.motivazione) {
+                <div class="detail-row">
+                  <span class="detail-label">Motivazione</span>
+                  <span class="detail-value">{{ p.motivazione }}</span>
+                </div>
+              }
+
+              @if (isCategorieObj(p.categoriaId)) {
+                <div class="detail-row">
+                  <span class="detail-label">Categoria</span>
+                  <span class="detail-value">{{ p.categoriaId.descrizione }}</span>
+                </div>
+              }
+
+              @if (p.dataValutazione) {
+                <div class="detail-row">
+                  <span class="detail-label">Valutata il</span>
+                  <span class="detail-value">{{ p.dataValutazione | date:'dd/MM/yyyy HH:mm' }}</span>
+                </div>
+              }
+
+              @if (p.userIdValutatore) {
+                <div class="detail-row">
+                  <span class="detail-label">Valutatore</span>
+                  <span class="detail-value">
+                    @if (isUserObj(p.userIdValutatore)) {
+                      {{ p.userIdValutatore.fullName }}
+                    } @else {
+                      {{ p.userIdValutatore }}
+                    }
+                  </span>
+                </div>
+              }
+            </div>
+
+            <!-- Azioni Dipendente: modifica/elimina solo se In attesa -->
+            @if (normalizeStato(p.stato) === 'In attesa' && role() === 'Dipendente') {
+              <div class="actions">
+                <p-button
+                  icon="pi pi-pencil"
+                  label="Modifica date"
+                  severity="secondary"
+                  [text]="true"
+                  (onClick)="openDialog(p, 'modifica')">
+                </p-button>
+                <p-button
+                  icon="pi pi-trash"
+                  label="Elimina"
+                  severity="danger"
+                  [text]="true"
+                  (onClick)="openDialog(p, 'delete')">
+                </p-button>
+              </div>
+            }
+
+            <!-- Azioni Responsabile: approva/rifiuta se In attesa -->
+            @if (normalizeStato(p.stato) === 'In attesa' && role() === 'Responsabile') {
+              <div class="actions">
+                <p-button
+                  icon="pi pi-check"
+                  label="Approva"
+                  severity="success"
+                  (onClick)="onApprove(p)">
+                </p-button>
+                <p-button
+                  icon="pi pi-times"
+                  label="Rifiuta"
+                  severity="danger"
+                  [outlined]="true"
+                  (onClick)="onReject(p)">
+                </p-button>
+              </div>
+            }
+
+            <!-- Azioni Responsabile: elimina se approvata -->
+            @if (normalizeStato(p.stato) === 'approvato' && role() === 'Responsabile') {
+              <div class="actions">
+                <p-button
+                  icon="pi pi-trash"
+                  label="Elimina richiesta"
+                  severity="danger"
+                  [text]="true"
+                  (onClick)="openDialog(p, 'delete')">
+                </p-button>
+              </div>
+            }
+
+          </p-accordion-content>
+        </p-accordion-panel>
+      }
+    </p-accordion>
+  }
+</div>

@@ -1,0 +1,86 @@
+<div class="add-permit-form">
+  <form [formGroup]="form" class="p-fluid">
+
+    <div class="field">
+      <label for="categoria">Categoria *</label>
+      <select
+        id="categoria"
+        formControlName="categoriaId"
+        class="w-full p-inputtext p-component"
+        required>
+        <option value="">Seleziona categoria</option>
+        @for (cat of categorie; track cat.id) {
+          <option [value]="cat.id">{{ cat.descrizione }}</option>
+        }
+      </select>
+      @if (form.get('categoriaId')?.hasError('required') && form.get('categoriaId')?.touched) {
+        <small class="p-error">Categoria obbligatoria</small>
+      }
+    </div>
+
+    <div class="field grid">
+      <div class="col-12 md:col-6">
+        <label for="dataInizio">Data Inizio *</label>
+        <p-datepicker
+          inputId="dataInizio"
+          formControlName="dataInizio"
+          [showIcon]="true"
+          dateFormat="dd/mm/yy"
+          [minDate]="today"
+          appendTo="body"
+          (onSelect)="onDataInizioChange()"
+          class="w-full">
+        </p-datepicker>
+        @if (form.get('dataInizio')?.hasError('required') && form.get('dataInizio')?.touched) {
+          <small class="p-error">Data inizio obbligatoria</small>
+        }
+      </div>
+
+      <div class="col-12 md:col-6">
+        <label for="dataFine">Data Fine *</label>
+        <p-datepicker
+          inputId="dataFine"
+          formControlName="dataFine"
+          [showIcon]="true"
+          dateFormat="dd/mm/yy"
+          [minDate]="minDataFine"
+          [defaultDate]="minDataFine"
+          appendTo="body"
+          class="w-full">
+        </p-datepicker>
+        @if (form.get('dataFine')?.hasError('required') && form.get('dataFine')?.touched) {
+          <small class="p-error">Data fine obbligatoria</small>
+        }
+      </div>
+    </div>
+
+    @if (form.hasError('dateRange') && (form.get('dataInizio')?.touched || form.get('dataFine')?.touched)) {
+      <small class="p-error">La data fine non può essere prima della data inizio</small>
+    }
+
+    <div class="field">
+      <label for="descrizione">Descrizione (opzionale)</label>
+      <textarea
+        id="descrizione"
+        formControlName="descrizione"
+        rows="3"
+        class="w-full p-inputtextarea p-component"
+        placeholder="Motivazione del permesso...">
+      </textarea>
+    </div>
+
+  </form>
+
+  <div class="dialog-footer">
+    <p-button
+      label="Annulla"
+      severity="secondary"
+      (onClick)="cancel()">
+    </p-button>
+    <p-button
+      label="Invia"
+      (onClick)="confirm()"
+      [disabled]="form.invalid">
+    </p-button>
+  </div>
+</div>

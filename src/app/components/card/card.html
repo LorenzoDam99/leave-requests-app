@@ -25,7 +25,7 @@
 
     <div class="field grid">
       <label for="username" class="col-12 md:col-4 mb-2 md:mb--0 p-error">
-        Username <span class="p-error"></span>
+        Email <span class="p-error"></span>
       </label>
       <div class="col-12 md:col-8">
         <input id="username" type="text" pInputText formControlName="username" class="w-full" />
@@ -94,8 +94,10 @@
         (onClick)="onSubmit()"
       ></p-button>
     </div>
-     @if (errorMessage()) { 
-            <p-message severity="error">{{ errorMessage() }}</p-message> 
-          }
+    <div style="margin: 1rem;">
+        @if (errorMessage()) { 
+          <p-message severity="error">{{ errorMessage() }}</p-message> 
+        }
+    </div>
   </ng-template>
 </p-card>

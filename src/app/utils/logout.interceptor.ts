@@ -8,7 +8,7 @@ export const refreshInterceptor: HttpInterceptorFn = (req, next) => {
   const authSrv = inject(AuthService);
   const jwtSrv = inject(JwtService);
 
-  const excluded = ['/api/login', '/api/refresh', '/api/register'];
+  const excluded = ['/api/utenti/login', '/api/utenti/refresh', '/api/utenti/register'];
   if (excluded.some(x => req.url.includes(x))) return next(req);
 
   return next(req).pipe(
