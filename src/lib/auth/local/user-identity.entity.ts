@@ -1,4 +1,3 @@
-// user-identity.entity.ts (o dove tieni i tipi)
 import { Types } from "mongoose";
 import { User } from "../../../api/user/user.entity";
 
@@ -8,7 +7,7 @@ export type UserIdentity = {
     username: string;
     hashedPassword: string;
   };
-  user: Types.ObjectId;      // <-- qui: a DB è ObjectId
+  user: Types.ObjectId;  
   refreshToken?: string;
 };
 

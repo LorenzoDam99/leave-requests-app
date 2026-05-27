@@ -6,4 +6,3 @@ export interface TypedRequest<B = any, Q = ParsedQs, P = ParamsDictionary>
         extends Request<P, any, B, Q> {};
 
 export { ParamsDictionary, ParsedQs };
-//creata da noi serve per tipizzare la request, dicendo che nel body ci possono essere tutti i tipi 

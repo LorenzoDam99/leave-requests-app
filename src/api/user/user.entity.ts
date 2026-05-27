@@ -5,5 +5,5 @@ export type User =  {
     lastName: string;
     fullName?: string;
     picture?: string;
-    role?: string;
+    role: string;
 }

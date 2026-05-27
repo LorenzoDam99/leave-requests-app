@@ -27,7 +27,6 @@ passport.use(
           done(null, false, { message: "invalid password" });
           return;
         }
-        // identity.user ora è un documento popolato (User)
         const userObj = (identity.user as any).toObject ? (identity.user as any).toObject() : identity.user;
 
         done(null, { ...userObj, username: identity.credentials.username });
