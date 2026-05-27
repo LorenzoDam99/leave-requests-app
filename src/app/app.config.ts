@@ -15,10 +15,13 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     providePrimeNG({
-            theme: {
-                preset: Aura
-            }
-        }),
+      theme: {
+        preset: Aura,
+        options: {
+          darkModeSelector: 'body.theme-dark',
+        },
+      },
+    }),
     provideHttpClient(withInterceptors([authInterceptor, refreshInterceptor])
     ),
     DialogService, 

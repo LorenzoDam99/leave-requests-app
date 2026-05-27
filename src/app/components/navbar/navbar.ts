@@ -3,6 +3,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { AuthService } from '../../services/auth.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -13,6 +14,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class NavbarComponent {
   authSrv = inject(AuthService);
+  themeService = inject(ThemeService);
   private router = inject(Router);
 
   currentUser$ = this.authSrv.currentUser$;

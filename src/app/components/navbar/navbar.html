@@ -26,6 +26,15 @@
           <span>{{ user.fullName }}</span>
           <span class="role-badge">{{ user.role }}</span>
         </div>
+        <button
+          class="theme-toggle"
+          type="button"
+          (click)="themeService.toggleTheme()"
+          [title]="themeService.currentTheme() === 'light' ? 'Passa al tema scuro' : 'Passa al tema chiaro'"
+          [attr.aria-label]="themeService.currentTheme() === 'light' ? 'Passa al tema scuro' : 'Passa al tema chiaro'"
+        >
+          <i [class]="themeService.currentTheme() === 'light' ? 'pi pi-moon' : 'pi pi-sun'"></i>
+        </button>
         <p-button
           icon="pi pi-sign-out"
           label="Logout"

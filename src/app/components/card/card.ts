@@ -92,8 +92,8 @@ export class Card implements OnChanges {
     firstName.clearValidators();
     lastName.clearValidators();
 
-    username.setValidators([Validators.required]);   // login
-    password.setValidators([Validators.required]);   // login
+    username.setValidators([Validators.required]);
+    password.setValidators([Validators.required]);
 
     confirmPassword.clearValidators();
 

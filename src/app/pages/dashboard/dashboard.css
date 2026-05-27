@@ -48,3 +48,16 @@
     align-items: flex-start;
   }
 }
+
+/* ── Dark mode overrides ─────────────────────────────────────────────────── */
+:host-context(body.theme-dark) .dashboard-container {
+  background: #0f172a;
+}
+
+:host-context(body.theme-dark) .section-title {
+  color: #e2e8f0;
+}
+
+:host-context(body.theme-dark) .section-subtitle {
+  color: #94a3b8;
+}
