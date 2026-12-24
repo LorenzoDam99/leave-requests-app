@@ -5,7 +5,7 @@ import { TypedRequest } from "../../lib/typed-request.interface";
 import { omit, pick } from "lodash";
 import passport from "passport";
 import jwt from "jsonwebtoken";
-import { JWT_SECRET } from "../../lib/auth/jwt/jwt-strategy";
+import { JWT_SECRET } from "../../config";
 import { UserIdentityModel } from "../../lib/auth/local/user-identity.model";
 import { Types } from "mongoose";
 

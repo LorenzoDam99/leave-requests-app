@@ -2,12 +2,13 @@ import 'reflect-metadata';
 import { createServer } from 'http';
 import app from './app';
 import mongoose from 'mongoose';
+import { MONGODB_URI, PORT } from './config';
 
 mongoose.set('debug', true);
-mongoose.connect('mongodb://localhost:27017/esame-finale')
+mongoose.connect(MONGODB_URI)
     .then(_ => {
-        createServer(app).listen(3000, () => {
-            console.log('Server listening on port 3000');
+        createServer(app).listen(PORT, () => {
+            console.log(`Server listening on port ${PORT}`);
         });
     })
     .catch(err => {
