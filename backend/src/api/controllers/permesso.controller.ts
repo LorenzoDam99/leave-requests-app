@@ -39,7 +39,7 @@ export const getPermitById = async (
     next: NextFunction
 ) => {
     try {
-        const permit = await permessoService.getById(req.params.id);
+        const permit = await permessoService.getById(req.params.id, req.user!);
         return res.status(200).json(permit);
     } catch (err) {
         return next(err);
@@ -70,7 +70,7 @@ export const deletePermit = async (
     next: NextFunction
 ) => {
     try {
-        const message = await permessoService.deleteById(req.params.id);
+        const message = await permessoService.deleteById(req.params.id, req.user!);
         return res.status(200).json({ message });
     } catch (err) {
         return next(err);

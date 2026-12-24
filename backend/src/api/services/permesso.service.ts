@@ -2,6 +2,7 @@ import { Types } from "mongoose";
 import { AddRichiestaPermessoDto } from "../dtos/richiestapermessoDto";
 import { RichiestaPermesso } from "../interfaces/richiestapermesso.interface";
 import { RichiestaPermessoModel } from "../models/richiestapermesso.model";
+import { User } from "../user/user.entity";
 
 export class PermessoService {
 
@@ -34,13 +35,18 @@ export class PermessoService {
             .populate('categoriaId');
     }
 
-    async getById(id: string): Promise<RichiestaPermesso> {
-        const permit = await RichiestaPermessoModel.findById(id)
-            .populate('userId')
-            .populate('userIdValutatore')
-            .populate('categoriaId');
-        if (!permit) throw new Error("Permesso non trovato");
-        return permit;
+    async getById(id: string, user: User): Promise<RichiestaPermesso> {
+        const existing = await RichiestaPermessoModel.findById(id);
+        if (!existing) throw new Error("Permesso non trovato");
+        if (user.role !== 'Responsabile' && String(existing.userId) !== user.id) {
+            throw new Error("Non autorizzato: la richiesta non appartiene all'utente");
+        }
+        return this.populateAll(existing);
+    }
+
+    // Il frontend mostra dipendente, valutatore e categoria: servono gli oggetti, non solo gli id
+    private populateAll(permit: any): Promise<RichiestaPermesso> {
+        return permit.populate(['userId', 'userIdValutatore', 'categoriaId']);
     }
 
     async updateDateById(id: string, userId: string, dataInizio?: Date, dataFine?: Date): Promise<RichiestaPermesso> {
@@ -70,7 +76,7 @@ export class PermessoService {
             },
             { new: true }
         );
-        return updated!.toJSON();
+        return this.populateAll(updated!);
     }
 
     async rifiuta(id: string, valutatoreId: string): Promise<RichiestaPermesso> {
@@ -87,13 +93,19 @@ export class PermessoService {
             },
             { new: true }
         );
-        return updated!.toJSON();
+        return this.populateAll(updated!);
     }
 
-    async deleteById(id: string): Promise<string> {
+    // Il responsabile elimina le richieste approvate, il dipendente le proprie ancora in attesa
+    async deleteById(id: string, user: User): Promise<string> {
         const existing = await RichiestaPermessoModel.findById(id);
         if (!existing) throw new Error("Permesso non trovato");
-        if (existing.stato !== 'approvato') throw new Error("Solo le richieste approvate possono essere eliminate");
+        if (user.role === 'Responsabile') {
+            if (existing.stato !== 'approvato') throw new Error("Solo le richieste approvate possono essere eliminate");
+        } else {
+            if (String(existing.userId) !== user.id) throw new Error("Non autorizzato: la richiesta non appartiene all'utente");
+            if (existing.stato !== 'In attesa') throw new Error("Solo le richieste in attesa possono essere eliminate");
+        }
 
         await RichiestaPermessoModel.findByIdAndDelete(id);
         return "Permesso eliminato";

@@ -29,6 +29,6 @@ permitRouter.get("/:id", getPermitById);
 permitRouter.put("/:id", isDipendente, validate(UpdateRichiestaDto), updatePermit);
 permitRouter.put("/:id/approva", isResponsabile, approvaPermit);
 permitRouter.put("/:id/rifiuta", isResponsabile, rifiutaPermit);
-permitRouter.delete("/:id", isResponsabile, deletePermit);
+permitRouter.delete("/:id", deletePermit);
 
 export default permitRouter;
