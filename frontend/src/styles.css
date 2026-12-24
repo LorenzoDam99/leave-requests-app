@@ -1,0 +1,276 @@
+/* Reset browser defaults */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Default color-scheme: prevent OS dark mode from affecting native form controls */
+html {
+  color-scheme: light;
+}
+
+body.theme-light {
+  color-scheme: light;
+
+  /* PrimeNG legacy surface vars (used by aggregato, dashboard, add-permit-dialog) */
+  --surface-ground: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-border: #e2e8f0;
+  --text-color: #1e293b;
+  --text-color-secondary: #64748b;
+  --primary-color: #2563eb;
+
+  /* Page */
+  --bg-page: #f8fafc;
+
+  /* Auth card (login/register) */
+  --bg-card-auth: linear-gradient(145deg, #ffffff 0%, #f0f7f4 100%);
+  --card-auth-border: #d1e8df;
+  --card-auth-header-color: #1e3a34;
+  --card-auth-footer-border: #e2f0eb;
+
+  /* Dashboard card (carddashboard) */
+  --bg-card: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  --card-border: #e2e8f0;
+
+  /* Accordion */
+  --accordion-panel-bg: #ffffff;
+  --accordion-panel-border: #e9eef5;
+  --accordion-header-bg: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);
+  --accordion-header-bg-hover: linear-gradient(90deg, #f1f5f9 0%, #f8fafc 100%);
+  --accordion-content-bg: #fafbfd;
+
+  /* Card text */
+  --date-range-color: #1e293b;
+  --detail-label-color: #475569;
+  --detail-value-color: #1e293b;
+  --requester-color: #475569;
+  --empty-title-color: #64748b;
+
+  /* Table / aggregato */
+  --filter-chip-bg: #dbeafe;
+  --filter-chip-color: #1d4ed8;
+  --row-expanded-bg: #f0f7ff;
+  --row-hover-bg: #f1f5f9;
+  --expansion-bg: #f8faff;
+  --expansion-border: #dbeafe;
+  --inner-table-header-bg: #eff6ff;
+  --inner-table-header-color: #1e40af;
+  --inner-table-border: #e0eaff;
+  --giorni-badge-bg: #e0f2fe;
+  --giorni-badge-color: #0369a1;
+  --search-input-bg: #ffffff;
+  --search-input-color: #1e293b;
+  --search-input-border: #e2e8f0;
+
+  /* Dialog */
+  --dialog-actions-border: #e2e8f0;
+}
+
+body.theme-dark {
+  color-scheme: dark;
+
+  /* PrimeNG legacy surface vars */
+  --surface-ground: #0f172a;
+  --surface-card: #1e293b;
+  --surface-border: #334155;
+  --text-color: #e2e8f0;
+  --text-color-secondary: #94a3b8;
+  --primary-color: #3b82f6;
+
+  /* Page */
+  --bg-page: #0f172a;
+
+  /* Auth card */
+  --bg-card-auth: linear-gradient(145deg, #1e293b 0%, #162032 100%);
+  --card-auth-border: #334155;
+  --card-auth-header-color: #e2e8f0;
+  --card-auth-footer-border: #334155;
+
+  /* Dashboard card */
+  --bg-card: linear-gradient(135deg, #1e293b 0%, #172035 100%);
+  --card-border: #334155;
+
+  /* Accordion */
+  --accordion-panel-bg: #1e293b;
+  --accordion-panel-border: #334155;
+  --accordion-header-bg: linear-gradient(90deg, #1e293b 0%, #243048 100%);
+  --accordion-header-bg-hover: linear-gradient(90deg, #243048 0%, #2d3e5a 100%);
+  --accordion-content-bg: #172035;
+
+  /* Card text */
+  --date-range-color: #e2e8f0;
+  --detail-label-color: #94a3b8;
+  --detail-value-color: #e2e8f0;
+  --requester-color: #94a3b8;
+  --empty-title-color: #94a3b8;
+
+  /* Table / aggregato */
+  --filter-chip-bg: #1e3a5f;
+  --filter-chip-color: #93c5fd;
+  --row-expanded-bg: #1a2d47;
+  --row-hover-bg: #243048;
+  --expansion-bg: #172035;
+  --expansion-border: #334155;
+  --inner-table-header-bg: #1e3a5f;
+  --inner-table-header-color: #93c5fd;
+  --inner-table-border: #2d4a6e;
+  --giorni-badge-bg: #0c2a40;
+  --giorni-badge-color: #7dd3fc;
+  --search-input-bg: #1e293b;
+  --search-input-color: #e2e8f0;
+  --search-input-border: #334155;
+
+  /* Dialog */
+  --dialog-actions-border: #334155;
+}
+
+body {
+  background: var(--bg-page, #f8fafc);
+  color: var(--text-color, #1e293b);
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ─── PrimeNG global dark mode overrides ──────────────────────────────────
+   These live in the global stylesheet (not inside a component) so they
+   are NOT scoped by Angular's view encapsulation and can target PrimeNG
+   component internals reliably.
+─────────────────────────────────────────────────────────────────────────── */
+
+/* DataTable */
+body.theme-dark .p-datatable-header {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+body.theme-dark .p-datatable-table-container {
+  background: #1e293b !important;
+}
+
+body.theme-dark .p-datatable-table > thead > tr > th,
+body.theme-dark .p-datatable-thead > tr > th {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+body.theme-dark .p-datatable-table > tbody > tr,
+body.theme-dark .p-datatable-tbody > tr {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+body.theme-dark .p-datatable-table > tbody > tr:hover,
+body.theme-dark .p-datatable-tbody > tr:hover {
+  background: #243048 !important;
+}
+
+body.theme-dark .p-datatable-table > tbody > tr > td,
+body.theme-dark .p-datatable-tbody > tr > td {
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+body.theme-dark .p-datatable-footer {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+body.theme-dark .p-datatable-paginator-bottom {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Accordion */
+body.theme-dark .p-accordion .p-accordion-header,
+body.theme-dark .p-accordionheader {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+body.theme-dark .p-accordion .p-accordion-content,
+body.theme-dark .p-accordioncontent,
+body.theme-dark .p-accordioncontent-wrapper,
+body.theme-dark .p-accordioncontent-content {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Card */
+body.theme-dark .p-card {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+body.theme-dark .p-card-header,
+body.theme-dark .p-card-body,
+body.theme-dark .p-card-content,
+body.theme-dark .p-card-footer {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Dialog / DynamicDialog */
+body.theme-dark .p-dialog {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+body.theme-dark .p-dialog .p-dialog-header,
+body.theme-dark .p-dialog .p-dialog-content,
+body.theme-dark .p-dialog .p-dialog-footer {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Select / Dropdown */
+body.theme-dark .p-select,
+body.theme-dark .p-select-overlay {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+body.theme-dark .p-select-option {
+  color: #e2e8f0 !important;
+}
+
+body.theme-dark .p-select-option:hover {
+  background: #243048 !important;
+}
+
+/* InputText / Password */
+body.theme-dark .p-inputtext,
+body.theme-dark input.p-inputtext {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Paginator */
+body.theme-dark .p-paginator {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Overlay panels */
+body.theme-dark .p-overlay-content,
+body.theme-dark .p-popover,
+body.theme-dark .p-menu {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}

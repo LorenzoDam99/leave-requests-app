@@ -1,0 +1,73 @@
+.auth-form .field {
+  margin-bottom: 1rem;
+}
+
+.auth-form .error {
+  display: block;
+  margin-top: .35rem;
+  color: var(--p-red-500, #f44336);
+}
+
+.auth-form label {
+  display: inline-block;
+}
+
+/* Fix p-password larghezza */
+:host ::ng-deep .p-password {
+  width: 100%;
+  display: block;
+}
+
+:host ::ng-deep .p-password input {
+  width: 100% !important;
+}
+
+/* Footer bottoni */
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+}
+
+/* Background card */
+:host ::ng-deep .p-card {
+  background: var(--bg-card-auth, linear-gradient(145deg, #ffffff 0%, #f0f7f4 100%));
+  border: 1px solid var(--card-auth-border, #d1e8df);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.07),
+    0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+:host ::ng-deep .p-card-header {
+  background: transparent;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--card-auth-header-color, #1e3a34);
+  padding-bottom: 0;
+}
+
+:host ::ng-deep .p-card-body {
+  padding-top: 1rem;
+}
+
+:host ::ng-deep .p-card-footer {
+  border-top: 1px solid var(--card-auth-footer-border, #e2f0eb);
+  padding-top: 1rem;
+}
+
+/* ── Dark mode overrides ─────────────────────────────────────────────────── */
+:host-context(body.theme-dark) ::ng-deep .p-card {
+  background: linear-gradient(145deg, #1e293b 0%, #162032 100%) !important;
+  border-color: #334155 !important;
+}
+
+:host-context(body.theme-dark) ::ng-deep .p-card-header {
+  color: #e2e8f0 !important;
+}
+
+:host-context(body.theme-dark) ::ng-deep .p-card-footer {
+  border-top-color: #334155 !important;
+}

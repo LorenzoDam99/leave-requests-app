@@ -1,0 +1,63 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: var(--surface-ground, #f8fafc);
+}
+
+.main-content {
+  padding: 0;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color, #1e293b);
+  margin: 0 0 0.25rem;
+}
+
+.section-subtitle {
+  color: var(--text-color-secondary, #64748b);
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ── Dark mode overrides ─────────────────────────────────────────────────── */
+:host-context(body.theme-dark) .dashboard-container {
+  background: #0f172a;
+}
+
+:host-context(body.theme-dark) .section-title {
+  color: #e2e8f0;
+}
+
+:host-context(body.theme-dark) .section-subtitle {
+  color: #94a3b8;
+}
